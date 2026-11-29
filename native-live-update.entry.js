@@ -5,7 +5,7 @@ import { LiveUpdate } from '@capawesome/capacitor-live-update';
 const BUNDLED_VERSION = '__MEALMATE_BUILD_VERSION__';
 
 const MANIFEST_URL =
-  'https://raw.githubusercontent.com/arafatahm/mealmatesync/gh-pages/latest.json';
+  'https://raw.githubusercontent.com/arafatahm/mealmate-fixed/gh-pages/latest.json';
 
 async function checkMealMateUpdate() {
   if (!Capacitor.isNativePlatform()) return;
