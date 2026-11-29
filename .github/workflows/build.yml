@@ -42,14 +42,17 @@ jobs:
             @capacitor/share@6 \
             @capacitor/filesystem@6 \
             @capawesome/capacitor-live-update@v6-lts \
+            @capacitor/assets \
             esbuild
 
-          mkdir -p www
+          mkdir -p www resources
 
           cp index.html www/index.html
           cp sw.js www/sw.js
           cp manifest.webmanifest www/manifest.webmanifest
           cp html2canvas.min.js www/html2canvas.min.js
+          cp meal-mate-icon-only.png www/meal-mate-icon-only.png
+          cp meal-mate-icon-only.png resources/icon.png
 
           npx esbuild native-share.js \
             --bundle \
@@ -72,6 +75,8 @@ jobs:
           test -s www/sw.js
           test -s www/manifest.webmanifest
           test -s www/html2canvas.min.js
+          test -s www/meal-mate-icon-only.png
+          test -s resources/icon.png
 
           grep -q 'native-share.js' www/index.html
           grep -q 'native-live-update.js' www/index.html
@@ -96,8 +101,11 @@ jobs:
 
           if [ ! -d android ]; then
             npx cap add android
-          fi     
+          fi
+
           npx cap sync android
+
+          npx capacitor-assets generate --android
 
       - name: Build APK
         run: |
