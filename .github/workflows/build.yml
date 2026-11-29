@@ -96,4 +96,37 @@ jobs:
 
           if [ ! -d android ]; then
             npx cap add android
-          fi
+          fi     
+          npx cap sync android
+
+      - name: Build APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Create Update ZIP
+        run: |
+          set -e
+
+          mkdir -p update-dist
+
+          (cd www && zip -qr ../update-dist/meal-mate-update.zip .)
+
+          printf '{"bundleId":"%s","url":"https://raw.githubusercontent.com/arafatahm/mealmatesync/gh-pages/meal-mate-update.zip?v=%s"}\n' \
+            "$GITHUB_SHA" "$GITHUB_SHA" \
+            > update-dist/latest.json
+
+      - name: Publish Update Files
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: ./update-dist
+          force_orphan: true
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Meal-Mate-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
