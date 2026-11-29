@@ -1,0 +1,24 @@
+{
+  "name": "Meal Mate",
+  "short_name": "Meal Mate",
+  "id": "com.mealmate.app",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f8fa",
+  "theme_color": "#24252a",
+  "icons": [
+    {
+      "src": "./meal-mate-icon-only.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./meal-mate-icon-only.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
