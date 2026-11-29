@@ -121,7 +121,7 @@ jobs:
 
           (cd www && zip -qr ../update-dist/meal-mate-update.zip .)
 
-          printf '{"bundleId":"%s","url":"https://raw.githubusercontent.com/arafatahm/mealmatesync/gh-pages/meal-mate-update.zip?v=%s"}\n' \
+          printf '{"bundleId":"%s","url":"https://raw.githubusercontent.com/arafatahm/mealmate-fixed/gh-pages/meal-mate-update.zip?v=%s"}\n' \
             "$GITHUB_SHA" "$GITHUB_SHA" \
             > update-dist/latest.json
 
