@@ -1,1 +1,1 @@
-# mealmatesync
+# mealmate-fixed
