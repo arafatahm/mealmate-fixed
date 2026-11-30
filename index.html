@@ -2397,16 +2397,16 @@ async function saveData() {
   } catch (error) {}
 
   // Save locally first, so the app remains usable without internet.
-  //try {
-  //  localStorage.setItem("mealmate_user_" + user.uid, JSON.stringify(payload));
- // } catch (error) {
-   // console.warn("Meal Mate local save failed:", error);
- //   alert("Couldn't save data.Please check your phone storage..");
- //   return;
-//  }
+   try {
+    localStorage.setItem("mealmate_user_" + user.uid, JSON.stringify(payload));
+  } catch (error) {
+    console.warn("Meal Mate local save failed:", error);
+   alert("Couldn't save data.Please check your phone storage..");
+    return;
+}
 
-//  updateSyncStatus("Saved on this phone");
-//}
+  updateSyncStatus("Saved on this phone");
+}
 
 let mealMateSyncToastTimer = null;
 
